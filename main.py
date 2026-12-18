@@ -42,7 +42,7 @@ def scrape_category(category, url):
             description = laptop.select_one("p.description").get_text(strip=True)
 
             # Find review count
-            review_count = int(laptop.select_one("p.review-count").get_text(strip=True).split()[0])
+            review_count = int(laptop.select_one("p.review-count").get_text(" ", strip=True).split()[0])
 
             # Create a product object
             if category == "Laptop":
